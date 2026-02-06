@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hy My Bini</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      color:#333;
+    }
+
+    .card{
+      background:#fff;
+      padding:28px 22px;
+      border-radius:20px;
+      width:90%;
+      max-width:380px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,.1);
+    }
+
+    p{
+      font-size:1.1rem;
+      margin-bottom:12px;
+    }
+
+    video{
+      width:220px;
+      max-width:85%;
+      margin:10px auto 14px;
+      display:block;
+      border-radius:12px;
+    }
+
+    .arena{
+      position:relative;
+      height:120px;
+    }
+
+    .btns{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      display:flex;
+      gap:14px;
+    }
+
+    button{
+      border:none;
+      outline:none;
+      box-shadow:none;
+      border-radius:999px;
+      padding:10px 26px;
+      font-size:1rem;
+      cursor:pointer;
+      transition:.25s ease;
+      white-space:nowrap;
+    }
+
+    button:focus,
+    button:active{
+      outline:none;
+      box-shadow:none;
+    }
+
+    #yes{
+      background:#ff2f68;
+      color:#fff;
+    }
+
+    #no{
+      background:#eee;
+      color:#ff2f68;
+      position:absolute;
+      right:-90px;
+    }
+
+    /* tombol YEY di bawah video */
+    #yeyBtn{
+      display:none;
+      margin:12px auto 0;
+      background:#ff2f68;
+      color:#fff;
+      font-size:1.3rem;
+      padding:12px 36px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <p id="q">Janee will u be my valentine?</p>
+
+    <!-- VIDEO AWAL -->
+    <video id="vid" autoplay loop muted playsinline>
+      <source src="normal.mp4" type="video/mp4">
+    </video>
+
+
+    <div class="arena">
+      <div class="btns">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const vid = document.getElementById('vid');
+    const q = document.getElementById('q');
+    const btns = document.querySelector('.btns');
+    const yeyBtn = document.getElementById('yeyBtn');
+
+    let scale = 1;
+
+    const noTexts = [
+      'No',
+      'Yang bener dekk',
+      'Kok gituu siwh',
+      'Plwws 🥺',
+      'Hmmzz'
+    ];
+
+    // NO button (video & teks pertanyaan TIDAK berubah)
+    no.addEventListener('click', () => {
+      scale += 0.2;
+      yes.style.transform = `scale(${scale})`;
+
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 160 - 80;
+      no.style.transform = `translate(${x}px, ${y}px)`;
+
+      no.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
+    });
+
+    // YES button
+    yes.addEventListener('click', () => {
+      btns.style.display = 'none';
+
+      q.textContent = 'YAYYY LETSGOO!! ';
+      q.style.fontSize = '1.4rem';
+      q.style.fontWeight = '700';
+
+      vid.src = 'happy.mp4';
+      vid.load();
+      vid.play();
+
+      yeyBtn.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
